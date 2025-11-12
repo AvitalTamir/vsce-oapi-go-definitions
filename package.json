@@ -1,0 +1,57 @@
+{
+  "name": "openapi-go-definitions",
+  "displayName": "OpenAPI Go Definitions",
+  "description": "Jump to Go function definitions from OpenAPI operationId",
+  "version": "0.0.1",
+  "publisher": "avitaltamir",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avitaltamir/vsce-oapi-go-definitions"
+  },
+  "bugs": {
+    "url": "https://github.com/avitaltamir/vsce-oapi-go-definitions/issues"
+  },
+  "homepage": "https://github.com/avitaltamir/vsce-oapi-go-definitions#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "OpenAPI Go Definitions",
+      "properties": {
+        "openapi-go-definitions.goSourcePaths": {
+          "type": "array",
+          "default": ["**/*.go"],
+          "description": "Glob patterns for Go source files to search"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@types/js-yaml": "^4.0.5",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
